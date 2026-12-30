@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amauri</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
+<script>
+/* ============ ✏️ EDITE SÓ AQUI ============
+   imagem: nome do arquivo na mesma pasta, ou "" para mostrar ✦ */
+const PERFIL = {
+  nome: "Amauri",
+  frase: "Quer me pegar de exemplo, vê se assiste aprende um pouco",
+  foto: "https://i.imgur.com/JpSidRb.jpeg",
+  imagemFundo: "https://i.imgur.com/llhIEtD.png",   // aparece bem desfocada atrás de tudo
+  musica: "Cuida do Pet",
+  logoMusica: "https://i.imgur.com/A9m24O0.png"
+};
+const LINKS = [
+  { titulo: "Pizza City", url: "https://pizza-city-seven.vercel.app/", imagem: "https://i.imgur.com/yj5uUDe.jpeg" },
+  { titulo: "Horda Verde", url: "https://horda-verde.vercel.app/", imagem: "https://i.imgur.com/RCkkKqM.jpeg" },
+  { titulo: "Guardiões do Cristal", url: "https://guardi-es-do-cristal.vercel.app/", imagem: "https://i.imgur.com/kIPIv5I.jpeg" },
+];
+/* ============ FIM DA EDIÇÃO ============ */
+</script>
+<style>
+:root{--ouro:#d4af62;--claro:#f3e3b5;--texto:#efe9dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#050505;color:var(--texto);font-family:"DM Mono",monospace;text-align:center;padding:50px 20px 200px;overflow-x:hidden}
+.fundo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#imgfundo{position:absolute;inset:-80px;background:center/cover no-repeat;filter:blur(16px) grayscale(1) brightness(.4);animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.12)}}
+.fumaca{position:absolute;width:55vmax;height:55vmax;border-radius:50%;background:radial-gradient(#d4af6224,transparent 68%);animation:vaga 14s ease-in-out infinite alternate}
+.po{position:absolute;bottom:-20px;color:var(--ouro);animation:sobe linear infinite}
+@keyframes vaga{to{transform:translate(30vw,20vh) scale(1.3)}}
+@keyframes sobe{10%,80%{opacity:.8}to{transform:translate(40px,-110vh) rotate(360deg);opacity:0}}
+#intro{position:fixed;inset:0;z-index:9;background:#050505;display:grid;place-items:center;font:600 clamp(2.4rem,11vw,6rem) "Cormorant Garamond",serif;color:var(--claro);align-content:center;gap:24px;width:100%;border:0;border-radius:0;cursor:pointer}
+.dentro #intro{animation:some .9s forwards}
+#intro small{font:.75rem "DM Mono",monospace;letter-spacing:.2em;color:var(--ouro)}
+body:not(.dentro) main,body:not(.dentro) #player{display:none}
+#intro span{white-space:nowrap;animation:surge 1.6s both,brilha 2s infinite alternate}
+@keyframes surge{from{opacity:0;letter-spacing:.6em;filter:blur(14px)}to{opacity:1;letter-spacing:.1em;filter:blur(0)}}
+@keyframes brilha{to{text-shadow:0 0 30px var(--ouro)}}
+@keyframes some{to{opacity:0;visibility:hidden;transform:scale(1.15)}}
+main{max-width:310px;margin:auto}
+.entra{animation:entra .9s both;animation-delay:calc(.5s + var(--i)*.18s)}
+@keyframes entra{from{opacity:0;translate:0 30px;filter:blur(8px)}}
+.foto{width:128px;height:128px;margin:auto;padding:4px;border-radius:50%;position:relative;isolation:isolate;animation:entra .9s .5s both,flutua 5s 1.7s ease-in-out infinite}
+.foto::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(var(--ouro),#3a2d12,var(--claro),#3a2d12,var(--ouro));animation:gira 4s linear infinite;box-shadow:0 0 34px #d4af6266}
+.foto div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#111;display:grid;place-items:center;font-size:2rem;color:var(--ouro)}
+img{width:100%;height:100%;object-fit:cover}
+@keyframes gira{to{rotate:360deg}}
+@keyframes flutua{50%{translate:0 -8px}}
+h1{margin-top:22px;font:400 3.6rem "Cormorant Garamond",serif;letter-spacing:.2em;padding-left:.2em;background:linear-gradient(100deg,var(--texto) 35%,var(--ouro) 50%,var(--texto) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:entra .9s .7s both,luz 4s 1.7s linear infinite}
+@keyframes luz{from{background-position:150% 0}to{background-position:-100% 0}}
+.frase{font:italic 1.15rem "Cormorant Garamond",serif;color:#bdb29a;margin-top:6px}
+hr{border:0;height:1px;width:160px;margin:24px auto;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.link{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding:14px 18px;border-radius:16px;border:1px solid #d4af6240;background:#111c;color:inherit;text-decoration:none;text-align:left;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.link::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#f3e3b533,transparent);transition:left .6s}
+.link:hover,.link:focus-visible{transform:translateY(-4px) scale(1.03);border-color:var(--ouro);box-shadow:0 8px 28px #d4af6240;outline:0}
+.link:hover::after{left:120%}
+.thumb{width:36px;height:36px;flex:none;border-radius:10px;overflow:hidden;background:#000;color:var(--ouro);display:grid;place-items:center}
+.texto{flex:1}
+#player{position:fixed;right:14px;bottom:14px;z-index:5;width:min(300px,calc(100% - 28px));padding:16px;border-radius:24px;background:linear-gradient(160deg,#1d180dee,#070707f5 55%);border:1px solid #d4af6266;box-shadow:0 20px 50px #000c,0 0 28px #d4af6226,inset 0 1px #f3e3b533;backdrop-filter:blur(12px);text-align:left;font-size:.65rem;color:#bdb29a;animation:entra .9s 1.5s both}
+#barra{display:flex;align-items:center;gap:12px;cursor:move;touch-action:none;user-select:none}
+#disco{width:56px;height:56px;flex:none;overflow:hidden;border-radius:50%;border:2px solid var(--ouro);box-shadow:0 0 16px #d4af6255;display:grid;place-items:center;color:var(--ouro);animation:gira 6s linear infinite paused}
+.tocando #disco{animation-play-state:running}
+#faixa{flex:1;font:600 1.4rem/1.1 "Cormorant Garamond",serif;color:var(--claro)}
+.linha{display:flex;align-items:center;gap:8px;margin-top:14px}
+input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:3px;border-radius:3px;background:#d4af6240;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--claro);box-shadow:0 0 8px var(--ouro)}
+input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--claro)}
+#tocar{width:46px;height:46px;flex:none;border:0;border-radius:50%;cursor:pointer;font-size:1rem;color:#000;background:linear-gradient(145deg,var(--claro),var(--ouro) 60%,#96752f);box-shadow:0 0 18px #d4af6266}
+@media(prefers-reduced-motion:reduce){.fundo *,h1,.foto::before{animation:none!important}}
+</style>
+</head>
+<body>
+<button id="intro"><span>- Amauri -</span><small>toque para entrar</small></button>
+<div class="fundo" id="fundo">
+  <div id="imgfundo"></div>
+  <div class="fumaca" style="top:-20%;left:-20%"></div>
+  <div class="fumaca" style="bottom:-25%;right:-10%;animation-direction:alternate-reverse"></div>
+</div>
+<main>
+  <div class="foto"><div id="foto"></div></div>
+  <h1 id="nome"></h1>
+  <p class="frase entra" style="--i:2" id="frase"></p>
+  <hr class="entra" style="--i:3">
+  <nav id="links"></nav>
+</main>
+
+<div id="player">
+  <div id="barra"><div id="disco"></div><span id="faixa"></span><button id="tocar" aria-label="Tocar ou pausar">▶</button></div>
+  <div class="linha"><span id="atual">0:00</span><input type="range" id="tempo" value="0" step="0.1" aria-label="Minutagem"><span id="total">0:00</span></div>
+  <div class="linha">Volume <input type="range" id="volume" max="1" step="0.01" value="0.5" aria-label="Volume"></div>
+</div>
+<audio id="audio" preload="metadata" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<script>
+const $ = id => document.getElementById(id);
+function imagem(caixa, src) {
+  caixa.textContent = "✦";
+  if (!src) return;
+  const img = new Image();
+  img.alt = "";
+  img.onload = () => caixa.replaceChildren(img);
+  img.src = src;
+}
+$("intro").firstElementChild.textContent = "- " + PERFIL.nome + " -";
+$("nome").textContent = PERFIL.nome;
+$("frase").textContent = "“" + PERFIL.frase + "”";
+$("faixa").textContent = PERFIL.musica;
+imagem($("foto"), PERFIL.foto);
+$("imgfundo").style.backgroundImage = `url("${PERFIL.imagemFundo}")`;
+LINKS.forEach((l, i) => {
+  const caixa = document.createElement("div");
+  caixa.className = "entra"; caixa.style.setProperty("--i", i + 4);
+  caixa.innerHTML = '<a class="link" target="_blank" rel="noopener"><span class="thumb"></span><span class="texto"></span><span>→</span></a>';
+  const a = caixa.firstChild;
+  a.href = l.url;
+  a.querySelector(".texto").textContent = l.titulo;
+  imagem(a.querySelector(".thumb"), l.imagem);
+  $("links").append(caixa);
+});
+
+// partículas douradas
+for (let i = 0; i < 35; i++) {
+  const p = document.createElement("span");
+  p.className = "po";
+  p.textContent = i % 9 ? "•" : i % 2 ? "✦" : "†";
+  p.style.cssText = `left:${Math.random()*100}%;font-size:${i%9 ? 4+Math.random()*9 : 18}px;animation-duration:${8+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;
+  $("fundo").append(p);
+}
+
+// música
+const audio = $("audio"), player = $("player");
+const fmt = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2, "0");
+audio.volume = 0.5;
+const duracao = () => { $("tempo").max = audio.duration; $("total").textContent = fmt(audio.duration); };
+audio.onloadedmetadata = duracao;
+if (audio.readyState) duracao();
+audio.ontimeupdate = () => { $("tempo").value = audio.currentTime; $("atual").textContent = fmt(audio.currentTime); };
+audio.onplay = () => { $("tocar").textContent = "❚❚"; player.classList.add("tocando"); };
+audio.onpause = () => { $("tocar").textContent = "▶"; player.classList.remove("tocando"); };
+$("tocar").onclick = () => audio.paused ? audio.play().catch(() => $("faixa").textContent = "music.mp3 não encontrada") : audio.pause();
+$("tempo").oninput = e => audio.currentTime = e.target.value;
+$("volume").oninput = e => audio.volume = e.target.value;
+
+// toca sozinha; se o navegador bloquear, toca no primeiro clique ou tecla
+imagem($("disco"), PERFIL.logoMusica);
+function primeiroToque(e) {
+  if (e.target.closest && e.target.closest("#tocar")) return;
+  audio.play().catch(() => {});
+}
+const desligar = () => ["click", "keydown"].forEach(t => removeEventListener(t, primeiroToque));
+["click", "keydown"].forEach(t => addEventListener(t, primeiroToque));
+audio.addEventListener("playing", desligar, { once: true });
+audio.play().catch(() => {});
+
+$("intro").addEventListener("click", () => document.body.classList.add("dentro"));
+
+// arrastar
+function mover(x, y) {
+  player.style.left = Math.max(0, Math.min(x, innerWidth - player.offsetWidth)) + "px";
+  player.style.top = Math.max(0, Math.min(y, innerHeight - player.offsetHeight)) + "px";
+  player.style.right = player.style.bottom = "auto";
+}
+let pega = null;
+$("barra").onpointerdown = e => {
+  if (e.target.id === "tocar") return;
+  const r = player.getBoundingClientRect();
+  pega = [e.clientX - r.left, e.clientY - r.top];
+  $("barra").setPointerCapture(e.pointerId);
+};
+$("barra").onpointermove = e => pega && mover(e.clientX - pega[0], e.clientY - pega[1]);
+$("barra").onpointerup = $("barra").onpointercancel = () => pega = null;
+const ajustar = () => { if (player.style.left) mover(parseFloat(player.style.left), parseFloat(player.style.top)); };
+addEventListener("resize", ajustar);
+</script>
+</body>
+</html>
